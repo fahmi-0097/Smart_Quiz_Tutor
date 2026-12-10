@@ -1,0 +1,10 @@
+MCQ|Which keyword is used to create a child class in Java?|implements|extends|import|package|B|The keyword extends makes a class inherit from a parent class.
+TF|Java arrays have a fixed size once they are created.|True|An array cannot grow or shrink after it is created, which is why we keep a separate counter for how many elements are used.
+MCQ|Which data type is used to store whole numbers?|String|boolean|int|double|C|The int type stores whole numbers such as 5 or 100. double stores decimals and String stores text.
+TF|A constructor has the same name as its class.|True|A constructor is a special method that runs when an object is created, and it must be named exactly like its class.
+MCQ|What is the index of the first element in a Java array?|0|1|-1|10|A|Java arrays start counting at index 0, so the first element is array[0].
+TF|An abstract class can be created directly with the new keyword.|False|An abstract class cannot be instantiated. You create objects from its subclasses instead.
+MCQ|Which keyword is used to create an exception manually?|try|catch|throw|finally|C|The throw keyword creates an exception, and catch handles it.
+MCQ|What is the result of 5 / 2 when both numbers are int?|2.5|3|2.0|2|D|Dividing two int values gives an int, so the decimal part is dropped and the result is 2.
+TF|String is a primitive data type in Java.|False|String is a class (an object type). The primitive types are int, double, boolean, char and a few others.
+MCQ|What does polymorphism allow in object-oriented programming?|Hiding data inside a class|Using the same method name with different behaviour in different classes|Creating many variables at once|Saving data into text files|B|With polymorphism, one method call such as checkAnswer runs the correct version for each type of object.

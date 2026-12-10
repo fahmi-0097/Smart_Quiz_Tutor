@@ -1,0 +1,3 @@
+Educator|E001|Prof Badrul|admin123|Computer Science
+Student|S001|Ali|1234
+Student|S002|Adele|1234

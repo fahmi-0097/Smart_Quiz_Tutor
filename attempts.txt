@@ -1,0 +1,5 @@
+S002|5|6|2026-12-07|The sun is a star.;
+S001|6|6|2026-12-08|
+S001|2|6|2026-12-08|Q1 - Java is a programming language.; Q2 - Which keyword creates a child class?; Q3 - The sun is a star.; Q4 - The sun is a star.;
+S001|5|10|2026-12-09|Q1 - Which keyword is used to create a child class in Java?; Q5 - What is the index of the first element in a Java array?; Q6 - An abstract class can be created directly with the new keyword.; Q7 - Which keyword is used to create an exception manually?; Q9 - String is a primitive data type in Java.;
+S001|3|5|2026-12-09|Q1 - What is the value of x in the equation 3x + 5 = 20?; Q4 - The sum of the interior angles in any triangle is 360 degrees.;

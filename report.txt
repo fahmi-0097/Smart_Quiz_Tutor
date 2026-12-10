@@ -1,0 +1,9 @@
+CLASS PERFORMANCE REPORT
+Date: 2026-12-09
+------------------------------
+S001 - Ali | Quizzes: 4 | Average: 60.8%
+S002 - Adele | Quizzes: 1 | Average: 83.3%
+------------------------------
+Total students: 2
+Total attempts: 5
+Class average: 65.3%
