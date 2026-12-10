@@ -289,27 +289,42 @@ public class QuizPanel extends JPanel {
         headingLabel.setFont(new Font("Arial", Font.BOLD, 24));
         headingLabel.setForeground(headingColor);
 
-        // Message text inside a white rounded card
-        JLabel bodyLabel = new JLabel("<html><div style='width:340px'>"
-                + escapeHtml(body).replace("\n", "<br>")
-                + "</div></html>");
-        bodyLabel.setFont(new Font("Arial", Font.PLAIN, 15));
-        bodyLabel.setForeground(NAVY);
+        // Clean up markdown symbols the AI sometimes adds (**bold**, ## headings)
+        String cleanBody = body.replace("**", "").replace("__", "")
+                .replaceAll("(?m)^\\s*#+\\s*", "")
+                .replaceAll("(?m)^\\s*[-*]\\s+", "\u2022 ")
+                .replaceAll("(?m)^\\s*>\\s?", "")
+                .replaceAll("\\*(\\S[^*\\n]*?)\\*", "$1");
 
-        RoundedPanel card = new RoundedPanel(Color.WHITE, 20);
-        card.setLayout(new BorderLayout());
-        card.setBorder(new EmptyBorder(16, 18, 16, 18));
-        card.add(bodyLabel, BorderLayout.CENTER);
+        // Message text: a wrapping text area so every word is visible
+        JTextArea bodyArea = new JTextArea(cleanBody);
+        bodyArea.setFont(new Font("Arial", Font.PLAIN, 16));
+        bodyArea.setForeground(NAVY);
+        bodyArea.setEditable(false);
+        bodyArea.setOpaque(false);
+        bodyArea.setLineWrap(true);          // wrap long lines to the window width
+        bodyArea.setWrapStyleWord(true);     // wrap at spaces, not in the middle of a word
+        bodyArea.setBorder(new EmptyBorder(0, 0, 0, 8));
+        bodyArea.setCaretPosition(0);        // start reading from the top
 
         // Long messages (for example AI answers) scroll instead of growing forever
-        JScrollPane scroll = new JScrollPane(card);
+        JScrollPane scroll = new JScrollPane(bodyArea);
         scroll.setBorder(null);
         scroll.setOpaque(false);
         scroll.getViewport().setOpaque(false);
         scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        if (body.length() > 350) {
-            scroll.setPreferredSize(new Dimension(430, 280));
-        }
+
+        // Bigger window for longer messages
+        int len = cleanBody.length();
+        int width = len > 350 ? 640 : 480;
+        int height = len > 700 ? 380 : (len > 350 ? 300 : (len > 150 ? 180 : 110));
+        scroll.setPreferredSize(new Dimension(width, height));
+
+        // White rounded card around the scroll area
+        RoundedPanel card = new RoundedPanel(Color.WHITE, 20);
+        card.setLayout(new BorderLayout());
+        card.setBorder(new EmptyBorder(16, 18, 16, 10));
+        card.add(scroll, BorderLayout.CENTER);
 
         // Pill OK button
         PillButton okButton = new PillButton("OK", true);
@@ -332,12 +347,12 @@ public class QuizPanel extends JPanel {
         content.setOpaque(true);
         content.setBorder(new EmptyBorder(24, 30, 20, 30));
         content.add(headingLabel, BorderLayout.NORTH);
-        content.add(scroll, BorderLayout.CENTER);
+        content.add(card, BorderLayout.CENTER);
         content.add(buttonRow, BorderLayout.SOUTH);
 
         dialog.setContentPane(content);
         dialog.getRootPane().setDefaultButton(okButton);   // Enter key = OK
-        dialog.setResizable(false);
+        dialog.setResizable(true);                         // user can drag to enlarge
         dialog.pack();
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);                           // waits here until OK is clicked
